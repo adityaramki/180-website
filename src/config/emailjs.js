@@ -2,9 +2,9 @@
 // Temporary hardcoded values for testing - replace with environment variables later
 
 export const EMAILJS_CONFIG = {
-  SERVICE_ID: 'service_hm97zvi',
-  TEMPLATE_ID: 'template_9zknl2e',
-  PUBLIC_KEY: 'RpHQucRtxZB_a5Vid'
+  SERVICE_ID: 'your_service_id_here',
+  TEMPLATE_ID: 'your_template_id_here',
+  PUBLIC_KEY: 'your_public_key_here'
 };
 
 // How to set up environment variables (once we fix the loading issue):
