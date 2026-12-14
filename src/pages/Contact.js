@@ -1,7 +1,5 @@
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
-import { EMAILJS_CONFIG } from "../config/emailjs";
 import {
   FaEnvelope,
   FaMapMarkerAlt,
@@ -20,7 +18,6 @@ const Contact = () => {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleInputChange = (e) => {
@@ -31,25 +28,9 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [stateKey]: value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      await emailjs.sendForm(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        form.current,
-        EMAILJS_CONFIG.PUBLIC_KEY
-      );
-      setSubmitStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (error) {
-      console.error("Email sending failed:", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(null), 5000);
-    }
+    setSubmitStatus("disabled");
   };
 
   const contactInfo = [
@@ -161,8 +142,6 @@ const Contact = () => {
                 className="contact-form-v2"
                 ref={form}
               >
-                <input type="hidden" name="to_email" value="msu@180dc.org" />
-
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name">Full name</label>
@@ -223,33 +202,19 @@ const Contact = () => {
                 <button
                   type="submit"
                   className="btn btn-primary contact-submit"
-                  disabled={isSubmitting}
                 >
-                  {isSubmitting ? (
-                    <span>Sending…</span>
-                  ) : (
-                    <>
-                      Send message <FaPaperPlane />
-                    </>
-                  )}
+                  Send message <FaPaperPlane />
                 </button>
 
-                {submitStatus === "success" && (
-                  <motion.div
-                    className="form-banner form-banner-success"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                  >
-                    Thanks! We'll be in touch within 24 hours.
-                  </motion.div>
-                )}
-                {submitStatus === "error" && (
+                {submitStatus === "disabled" && (
                   <motion.div
                     className="form-banner form-banner-error"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
-                    Something went wrong sending your message. Email us directly at msu@180dc.org.
+                    This form isn't active right now - please email us
+                    directly at{" "}
+                    <a href="mailto:msu@180dc.org">msu@180dc.org</a>.
                   </motion.div>
                 )}
               </form>

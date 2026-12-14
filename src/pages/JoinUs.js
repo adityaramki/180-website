@@ -271,14 +271,12 @@ const JoinUs = () => {
             </p>
 
             <div className="page-hero-cta page-hero-cta-left">
-              <a
-                href="https://forms.gle/WyVUBxsKq3aLYZqE9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
+              <span
+                className="btn btn-primary btn-disabled"
+                aria-disabled="true"
               >
-                Start your application <FaArrowRight />
-              </a>
+                Applications opening soon
+              </span>
               <a href="#faq-section" className="btn btn-secondary">
                 Read the FAQ <FaArrowRight />
               </a>
